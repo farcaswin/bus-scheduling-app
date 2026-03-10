@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="mpp2025.GUI.MainController"
+            prefHeight="600.0" prefWidth="800.0">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Trip Management System" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="5" prefWidth="550.0">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Available Trips" style="-fx-font-weight: bold"/>
+            <TableView fx:id="tripsTableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="150"/>
+                    <TableColumn fx:id="availableSeatsColumn" text="Available Seats" prefWidth="120"/>
+                    <TableColumn fx:id="startDateColumn" text="Date" prefWidth="100"/>
+                    <TableColumn fx:id="startTimeColumn" text="Time" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </left>
+
+    <right>
+        <VBox spacing="20" alignment="TOP_CENTER" prefWidth="200.0">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Dashboard" style="-fx-font-weight: bold"/>
+            <Button fx:id="addReservationButton" text="Add Reservation"
+                    prefWidth="160.0" onAction="#handleAddReservation" disable="true"/>
+            <Separator/>
+            <Button fx:id="logoutButton" text="Logout"
+                    prefWidth="160.0" onAction="#handleLogout"/>
+        </VBox>
+    </right>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Ready"/>
+        </HBox>
+    </bottom>
+</BorderPane>

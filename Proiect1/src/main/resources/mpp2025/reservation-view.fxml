@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="mpp2025.GUI.ReservationController"
+      spacing="15" alignment="CENTER"
+      style="-fx-background-color: #f4f4f4;"
+      prefHeight="350.0" prefWidth="400.0">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Make a Reservation" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TitledPane text="Trip Details" expanded="false">
+        <VBox spacing="10">
+            <Label fx:id="tripDetailsLabel" wrapText="true"
+                   style="-fx-font-family: monospace;"/>
+        </VBox>
+    </TitledPane>
+
+    <TitledPane text="Reservation Information" expanded="true">
+        <GridPane hgap="10" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="100" prefWidth="120"/>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="150" prefWidth="200"/>
+            </columnConstraints>
+
+            <Label text="Client Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="clientNameField" promptText="Enter your full name"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Number of Seats:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Spinner fx:id="seatsSpinner" editable="true"
+                     GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"
+                prefWidth="100" cancelButton="true"/>
+        <Button fx:id="saveButton" text="Save" onAction="#handleSave"
+                prefWidth="100" defaultButton="true"
+                style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

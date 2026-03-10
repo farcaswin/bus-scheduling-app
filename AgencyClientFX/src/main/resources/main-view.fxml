@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:controller="agency.officepers.gui.MainController"
+      xmlns:fx="http://javafx.com/fxml" spacing="10" alignment="TOP_CENTER"
+      style="-fx-padding: 10; -fx-background-color: #f4f4f4;">
+
+    <!-- Search Fields -->
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Destination:" />
+        <TextField fx:id="destinationField" promptText="Enter destination" />
+        <Label text="Date:" />
+        <TextField fx:id="dateField" promptText="YYYY-MM-DD" />
+        <Label text="Time:" />
+        <TextField fx:id="timeField" promptText="HH:MM" />
+        <Button fx:id="searchButton" text="Search" onAction="#handleSearch" />
+    </HBox>
+
+    <!-- Tables Side by Side -->
+    <HBox spacing="20" alignment="TOP_LEFT">
+        <!-- Trips Table -->
+        <TableView fx:id="tripsTableView" prefWidth="600">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="50" />
+                <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="200" />
+                <TableColumn fx:id="availableSeatsColumn" text="Seats" prefWidth="100" />
+                <TableColumn fx:id="startDateColumn" text="Date" prefWidth="150" />
+                <TableColumn fx:id="startTimeColumn" text="Time" prefWidth="100" />
+            </columns>
+        </TableView>
+
+        <!-- Seats Table -->
+        <TableView fx:id="seatsTableView" prefWidth="300">
+            <columns>
+                <TableColumn fx:id="seatNumberColumn" text="Seat Number" prefWidth="150" />
+                <TableColumn fx:id="clientNameColumn" text="Client Name" prefWidth="150" />
+            </columns>
+        </TableView>
+    </HBox>
+
+    <!-- Buttons and Status -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="addReservationButton" text="Add Reservation" onAction="#handleAddReservation" disable="true" />
+        <Button fx:id="logoutButton" text="Logout" onAction="#handleLogout" />
+    </HBox>
+
+    <Label fx:id="statusLabel" text="Status" style="-fx-text-fill: #333;" />
+
+</VBox>

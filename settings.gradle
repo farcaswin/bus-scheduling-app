@@ -1,0 +1,9 @@
+rootProject.name = 'AgencyProj'
+include 'AgencyModel'
+include 'AgencyRESTServices'
+include 'AgencyPersistence'
+include 'AgencyNetworking'
+include 'AgencyServices'
+include 'AgencyServer'
+include 'AgencyClientFX'
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+
+    <util:properties id="jdbcProps" location="classpath:bd.config"/>
+    
+
+    <bean id="officePersonRepository" class="mpp2025.Repository.OfficePersonDBRepository">
+        <constructor-arg ref="jdbcProps"/>
+    </bean>
+
+    <bean id="tripRepository" class="mpp2025.Repository.TripDBRepository">
+        <constructor-arg ref="jdbcProps"/>
+    </bean>
+
+    <bean id="reservationRepository" class="mpp2025.Repository.ReservationDBRepository">
+        <constructor-arg ref="jdbcProps"/>
+    </bean>
+
+    <bean id="service" class="mpp2025.Service.Service">
+        <constructor-arg ref="officePersonRepository"/>
+        <constructor-arg ref="tripRepository"/>
+        <constructor-arg ref="reservationRepository"/>
+    </bean>
+</beans>
